@@ -1,70 +1,148 @@
-# Getting Started with Create React App
+In this project, let's build a **Digital Timer App** by applying the concepts we have learned till now.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
 
-In the project directory, you can run:
+<br/>
+PROJECT URL : https://mydigitimer007.ccbp.tech/
+<br/>
 
-### `npm start`
+### Design Files
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+<details>
+<summary>Click to view</summary>
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- [Extra Small (Size < 576px), Small (Size >= 576px)](https://assets.ccbp.in/frontend/content/react-js/digital-timer-sm-output.png)
+- [Medium (Size >= 768px), Large (Size >= 992px) and Extra Large (Size >= 1200px)](https://assets.ccbp.in/frontend/content/react-js/digital-timer-lg-output.png)
 
-### `npm test`
+</details>
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Set Up Instructions
 
-### `npm run build`
+<details>
+<summary>Click to view</summary>
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Download dependencies by running `npm install`
+- Start up the app using `npm start`
+</details>
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Completion Instructions
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+<details>
+<summary>Functionality to be added</summary>
+<br/>
 
-### `npm run eject`
+The app must have the following functionalities
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- The default timer limit value should be 25 minutes
+- When the **Start** button is clicked,
+  - The **Start** text should change to **Pause** text
+  - The **play icon** should be replaced by **pause icon**
+  - The **Timer** status should change to **Running**
+  - The **Timer** should start running backwards from the timer limit value set
+  - If the **Timer** has been paused after starting, it should resume from where it was paused
+  - Both the **Plus** and **Minus** buttons should be disabled
+- When the **Pause** button is clicked,
+  - The **Pause** text should change to **Start** text
+  - The **pause icon** should be replaced by **play icon**
+  - The **Timer** should stop running backwards
+  - The **Timer** status should change to **Paused**
+  - Both the **Plus** and **Minus** buttons should be disabled
+- When the button with the **Plus** symbol is clicked,
+  - The timer limit value should be incremented by one minute
+  - The **Timer** should display time with the increased timer limit value
+- When the button with the **Minus** symbol is clicked,
+  - The timer limit value should be decremented by one minute
+  - The **Timer** should display time with the decreased timer limit value
+- When the timer limit value is modified by clicking the **Plus** or **Minus** button and the **Start** button is clicked, then the **Timer** should start with the modified timer value
+- When the **Timer** ends (displays **00:00**)
+  - The **Pause** text should change to **Start** text
+  - The **pause icon** should be replaced by **play icon**
+  - The **Timer** should stop running backwards
+  - The **Timer** status should change to **Paused**
+- After completion of **Timer**, when the **Start** button is clicked,
+  - The **Start** text should change to **Pause** text
+  - The **play icon** should be replaced by **pause icon**
+  - The **Timer** should start running backwards from the current timer limit value.
+  - The **Timer** status should change to **Running**
+- When the **Reset** button is clicked, then
+  - The **Pause** text should change to **Start** text
+  - The **pause icon** should be replaced by **play icon**
+  - The **Timer** should stop running backwards
+  - The **Timer** status should change to **Paused**
+  - Initial **Timer** limit value should be displayed
+  - Both the **Plus** and **Minus** buttons should be enabled
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+</details>
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+<details>
+<summary>Implementation Files</summary>
+<br/>
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Use these files to complete the implementation:
 
-## Learn More
+- `src/components/DigitalTimer/index.js`
+- `src/components/DigitalTimer/index.css`
+</details>
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Quick Tips
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+<details>
+<summary>Click to view</summary>
+<br>
 
-### Code Splitting
+- You can use the `box-shadow` CSS property to apply the box-shadow effect to containers
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+  ```
+    box-shadow: 0px 4px 16px 0px #bfbfbf;
+  ```
 
-### Analyzing the Bundle Size
+  <br/>
+  <img src="https://assets.ccbp.in/frontend/content/react-js/box-shadow-img.png" alt="box shadow" style="width:200px" />
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- You can use `Math.floor()` function that returns the **largest integer less than or equal to a given number**
 
-### Making a Progressive Web App
+  ```js
+  console.log(Math.floor(5.95)); // output: 5
+  ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- You can use the `background-position` CSS property to set the starting position of a background image
+  ```
+  background-position: center;
+  ```
 
-### Advanced Configuration
+</details>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Resources
 
-### Deployment
+<details>
+<summary>Image URLs</summary>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- [https://assets.ccbp.in/frontend/react-js/digital-timer-elapsed-bg.png](https://assets.ccbp.in/frontend/react-js/digital-timer-elapsed-bg.png)
+- [https://assets.ccbp.in/frontend/react-js/play-icon-img.png](https://assets.ccbp.in/frontend/react-js/play-icon-img.png) alt should be **play icon**
+- [https://assets.ccbp.in/frontend/react-js/pause-icon-img.png](https://assets.ccbp.in/frontend/react-js/pause-icon-img.png) alt should be **pause icon**
+- [https://assets.ccbp.in/frontend/react-js/reset-icon-img.png](https://assets.ccbp.in/frontend/react-js/reset-icon-img.png) alt should be **reset icon**
 
-### `npm run build` fails to minify
+</details>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+<details>
+<summary>Colors</summary>
+
+<br/>
+
+<div style="background-color: #ffffff ; width: 150px; padding: 10px; color: black">Hex: #ffffff</div>
+<div style="background-color: #cffcf1 ; width: 150px; padding: 10px; color: black">Hex: #cffcf1</div>
+<div style="background-color: #1e293b ; width: 150px; padding: 10px; color: white">Hex: #1e293b</div>
+<div style="background-color: #0f172a ; width: 150px; padding: 10px; color: white">Hex: #0f172a</div>
+<div style="background-color: #defafe ; width: 150px; padding: 10px; color: black">Hex: #defafe</div>
+<div style="background-color: #00d9f5 ; width: 150px; padding: 10px; color: white">Hex: #00d9f5</div>
+
+</details>
+
+<details>
+<summary>Font-families</summary>
+
+- Roboto
+
+</details>
+
+
